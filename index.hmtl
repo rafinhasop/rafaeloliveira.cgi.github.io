@@ -1,0 +1,263 @@
+# rafaeloliveira.cgi.github.io
+<!--
+FOLDER STRUCTURE (suggested)
+/
+|-- index.html
+|-- pages.html   (for scrolling pages 2–6)
+|-- css/style.css
+|-- js/script.js
+|-- assets/images/   (you will add images here later)
+|-- assets/videos/   (optional for self-hosted videos)
+-- README.md
+-->
+
+<!-- =========================
+INDEX.HTML (HOMEPAGE)
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rafael Oliveira | 3D Artist</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="homepage">
+    <div class="grid">
+
+      <!-- IMAGE 1 -->
+      <a href="pages.html#section-modelling" class="grid-item">
+        <img src="assets/images/placeholder1.jpg" alt="Modelling" />
+        <div class="overlay">MODELLING</div>
+      </a>
+
+      <!-- IMAGE 2 -->
+      <div class="grid-item">
+        <img src="assets/images/placeholder2.jpg" alt="Rigging" />
+        <div class="overlay">RIGGING</div>
+      </div>
+
+      <!-- IMAGE 3 -->
+      <a href="pages.html#section-animation" class="grid-item">
+        <img src="assets/images/placeholder3.jpg" alt="Animation" />
+        <div class="overlay">ANIMATION</div>
+      </a>
+
+      <!-- IMAGE 4 -->
+      <div class="grid-item">
+        <img src="assets/images/placeholder4.jpg" alt="Design" />
+        <div class="overlay">DESIGN</div>
+      </div>
+
+      <!-- IMAGE 5 -->
+      <div class="grid-item">
+        <img src="assets/images/placeholder5.jpg" alt="Compositing" />
+        <div class="overlay">COMPOSITING</div>
+      </div>
+
+      <!-- IMAGE 6 -->
+      <div class="grid-item">
+        <img src="assets/images/placeholder6.jpg" alt="Music / Art" />
+        <div class="overlay">MUSIC / ART</div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
+
+
+<!-- =========================
+PAGES.HTML (PAGES 2–6)
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Works | Rafael Oliveira</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- SECTION: PAGES 2–4 (MODELLING) -->
+  <section id="section-modelling" class="content-section">
+    <h1>MODELLING</h1>
+
+    <div class="video-placeholder">VIDEO EMBED HERE</div>
+
+    <img src="assets/images/modelling-1.jpg" alt="Work 1" />
+    <img src="assets/images/modelling-2.jpg" alt="Work 2" />
+  </section>
+
+  <section class="content-section">
+    <h1>MODELLING – DETAILS</h1>
+    <div class="video-placeholder">VIDEO EMBED HERE</div>
+    <img src="assets/images/modelling-3.jpg" alt="Work 3" />
+  </section>
+
+  <!-- PAGE 4 – CAROUSEL -->
+  <section class="content-section">
+    <h1>MODELLING – GALLERY</h1>
+
+    <div class="carousel">
+      <button class="carousel-btn prev">◀</button>
+
+      <div class="carousel-track">
+        <img src="assets/images/carousel1.jpg" />
+        <img src="assets/images/carousel2.jpg" />
+        <img src="assets/images/carousel3.jpg" />
+      </div>
+
+      <button class="carousel-btn next">▶</button>
+    </div>
+  </section>
+
+  <!-- SECTION: PAGES 5–6 (ANIMATION) -->
+  <section id="section-animation" class="content-section">
+    <h1>ANIMATION</h1>
+    <div class="video-placeholder">VIDEO EMBED HERE</div>
+    <img src="assets/images/animation-1.jpg" />
+  </section>
+
+  <section class="content-section">
+    <h1>ANIMATION – MORE</h1>
+    <div class="video-placeholder">VIDEO EMBED HERE</div>
+    <img src="assets/images/animation-2.jpg" />
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- =========================
+STYLE.CSS
+========================= -->
+/* BASIC RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* HOMEPAGE GRID */
+.homepage .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 50vh);
+}
+
+.grid-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* IMPORTANT for different image ratios */
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.grid-item:hover .overlay {
+  opacity: 1;
+}
+
+/* CONTENT SECTIONS */
+.content-section {
+  min-height: 100vh;
+  padding: 80px;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 400px;
+  background: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.content-section img {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* CAROUSEL */
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.carousel-track img {
+  min-width: 100%;
+  object-fit: contain;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.7);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.carousel-btn.prev { left: 20px; }
+.carousel-btn.next { right: 20px; }
+
+
+<!-- =========================
+SCRIPT.JS
+========================= -->
+const track = document.querySelector('.carousel-track');
+const slides = document.querySelectorAll('.carousel-track img');
+const nextBtn = document.querySelector('.carousel-btn.next');
+const prevBtn = document.querySelector('.carousel-btn.prev');
+
+let currentIndex = 0;
+
+function updateCarousel() {
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+}
+
+nextBtn?.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % slides.length;
+  updateCarousel();
+});
+
+prevBtn?.addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+  updateCarousel();
+});
